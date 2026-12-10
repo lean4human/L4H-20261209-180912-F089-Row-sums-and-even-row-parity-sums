@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "With $T_m(n,k)$ the step-$m$ triangle and $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$: for every real $m$ and $n\\ge1$, $S_n(m):=\\sum_{k=1}^nT_m(n,k)=\\prod_{j=0}^{n-2}(mj+2)$ (so $S_1=1$). For every even $n\\ge2$, $R_{m,n}(-1)=0$, and the sums of $T_m(n,k)$ over odd $k$ and over even $k$ both equal $\\tfrac12S_n(m)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Step-m Eulerian triangle T_m(n,k), note.tex eqs. (boundary),(recurrence):\n-- T_m(n,1)=T_m(n,n)=1 (n ≥ 1) and, for 1<k<n,\n-- T_m(n,k) = (m(n-k)+1) T_m(n-1,k-1) + (m(k-1)+1) T_m(n-1,k).\n-- Values outside the triangle 1 ≤ k ≤ n are set to 0 and never used inside it.\ndef stepEulerT {R : Type*} [CommRing R] (m : R) : ℕ → ℕ → R\n  | 0, _ => 0\n  | n + 1, k =>\n    if k < 1 ∨ n + 1 < k then 0\n    else if k = 1 ∨ k = n + 1 then 1\n    else (m * (((n + 1 : ℕ) : R) - (k : R)) + 1) * stepEulerT m n (k - 1)\n      + (m * ((k : R) - 1) + 1) * stepEulerT m n k\n\n-- Corollary (cor:sums): row sums S_n(m) = ∏_{j=0}^{n-2} (mj+2) (empty product 1 at n = 1),\n-- and for even n: R_{m,n}(-1) = 0 and odd-index sum = even-index sum = S_n(m)/2.\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℝ,\n    (∀ n : ℕ, 1 ≤ n →\n      ∑ k ∈ Finset.Icc 1 n, stepEulerT m n k\n        = ∏ j ∈ Finset.range (n - 1), (m * (j : ℝ) + 2)) ∧\n    (∀ n : ℕ, 1 ≤ n → Even n →\n      (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k * (-1 : ℝ) ^ (k - 1) = 0) ∧\n      (∑ k ∈ (Finset.Icc 1 n).filter (fun k => Odd k), stepEulerT m n k\n        = (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k) / 2) ∧\n      (∑ k ∈ (Finset.Icc 1 n).filter (fun k => Even k), stepEulerT m n k\n        = (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k) / 2))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d091efce644513688599f73d79eb5f5fa786d7e3",
+  "reading": {
+    "en": {
+      "contribution": "The product formula comes from summing the defining recurrence along a row. The even-row statements use the reflection symmetry $T_m(n,k)=T_m(n,n+1-k)$, which for even $n$ pairs odd and even positions and forces the alternating sum to vanish.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; the identities are stated in OEIS A392664–A392666 COMMENTS by X. Chen and Y. Chen.",
+      "motivation": "These are the row-sum and alternating-sum identities stated in the COMMENTS of the three OEIS entries.",
+      "statement": "With $T_m(n,k)$ the step-$m$ triangle and $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$: for every real $m$ and $n\\ge1$, $S_n(m):=\\sum_{k=1}^nT_m(n,k)=\\prod_{j=0}^{n-2}(mj+2)$ (so $S_1=1$). For every even $n\\ge2$, $R_{m,n}(-1)=0$, and the sums of $T_m(n,k)$ over odd $k$ and over even $k$ both equal $\\tfrac12S_n(m)$.",
+      "title": "Row sums and even-row parity sums"
+    },
+    "zh": {
+      "contribution": "乘积公式来自沿行对定义递推求和。偶数行的结论利用反射对称 $T_m(n,k)=T_m(n,n+1-k)$：当 $n$ 为偶数时它把奇偶位置配对，从而交错和为零。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明；这些恒等式由 X. Chen 与 Y. Chen 在 OEIS A392664–A392666 的 COMMENTS 中陈述。",
+      "motivation": "这些是三个 OEIS 条目的 COMMENTS 中所陈述的行和与交错和恒等式。",
+      "statement": "设 $T_m(n,k)$ 为步长 $m$ 的三角，$R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$。对每个实数 $m$ 与 $n\\ge1$，$S_n(m):=\\sum_{k=1}^nT_m(n,k)=\\prod_{j=0}^{n-2}(mj+2)$（故 $S_1=1$）。对每个偶数 $n\\ge2$，$R_{m,n}(-1)=0$，且 $T_m(n,k)$ 在奇数 $k$ 上的和与在偶数 $k$ 上的和都等于 $\\tfrac12S_n(m)$。",
+      "title": "行和与偶数行的奇偶位置和"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180912-F089-Row-sums-and-even-row-parity-sums",
+  "review_scope": {
+    "boundary_cases": "$n=1$: $S_1=1$ matches the empty product. $n=2$: $S_2=2$. 'Even $n$' is read as positive even $n$, since row 0 does not exist.",
+    "correspondence": {
+      "conclusion": "Product formula for row sums; vanishing alternating sum and equal parity sums in even rows.",
+      "correspondence": "The row sum over Icc 1 n is set equal to ∏_{j∈range(n-1)}(m j+2), which is the product over j=0..n-2. At n=1 the range is empty, giving S_1=1 as the source states. For positive even n the statement encodes R_{m,n}(-1)=∑T(n,k)(-1)^{k-1}=0, and that the odd-index and even-index filtered sums each equal S_n/2 (real division). This is exactly Corollary cor:sums for every real m. Reading 'even n' as positive even n is correct, since rows start at 1.",
+      "definitions": "$T_m(n,k)$ as defined by the note's recurrence; $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$; $S_n(m)=\\sum_{k=1}^nT_m(n,k)$.",
+      "hypotheses": "None beyond $m$ real; $n\\ge1$ (rows start at 1), even $n$ for the second part.",
+      "reviewer": "site-review-OGIptjaBs0GAcyXwr5F1GXZf-68_z9Yn83Y80MJsWOY",
+      "scope": "Original curated target direct-be8d4b0d814f75f8e8f1f4d8 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "With $T_m(n,k)$ the step-$m$ triangle and $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$: for every real $m$ and $n\\ge1$, $S_n(m):=\\sum_{k=1}^nT_m(n,k)=\\prod_{j=0}^{n-2}(mj+2)$ (so $S_1=1$). For every even $n\\ge2$, $R_{m,n}(-1)=0$, and the sums of $T_m(n,k)$ over odd $k$ and over even $k$ both equal $\\tfrac12S_n(m)$."
+    },
+    "dependencies": "Reflection symmetry $T_m(n,k)=T_m(n,n+1-k)$; summation of the recurrence.",
+    "domains": "$m\\in\\mathbb R$; $n\\in\\mathbb N$, $n\\ge1$.",
+    "nonvacuity": "Holds for all real $m$, e.g. $m=1$: $S_n=n!$, Eulerian numbers.",
+    "preparer": "site-publication-d091efce644513688599f73d79eb5f5fa786d7e3",
+    "reviewer": "site-review-OGIptjaBs0GAcyXwr5F1GXZf-68_z9Yn83Y80MJsWOY",
+    "source_sha256": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129",
+    "target_digest": "2bc5c1616926f1dccf80798a7c2ab7954fff2b7bc5b79d35142965439a06e405"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 5900..6174 sha256 8a88db4f331108ee034d76f4661e39b9411c4d155ebc5c796d6995be66ff1168",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23957559\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23957560\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 20148, \"sha256\": \"f84d29a7bc1570d7d681c23cd28833eb7f96acc428627fc4affd04629f158638\", \"url\": \"/api/v1/collected-papers/chen-chen-step-m-eulerian-parity-positivity/files/source?version=2\"}, \"work\": \"chen-chen-step-m-eulerian-parity-positivity\"}",
+    "revision": "d091efce644513688599f73d79eb5f5fa786d7e3",
+    "sha256": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129"
+  },
+  "source_digest": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129",
+  "sources": {
+    "README.md": {
+      "sha256": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Step-m Eulerian triangle T_m(n,k), note.tex eqs. (boundary),(recurrence):\n-- T_m(n,1)=T_m(n,n)=1 (n ≥ 1) and, for 1<k<n,\n-- T_m(n,k) = (m(n-k)+1) T_m(n-1,k-1) + (m(k-1)+1) T_m(n-1,k).\n-- Values outside the triangle 1 ≤ k ≤ n are set to 0 and never used inside it.\ndef stepEulerT {R : Type*} [CommRing R] (m : R) : ℕ → ℕ → R\n  | 0, _ => 0\n  | n + 1, k =>\n    if k < 1 ∨ n + 1 < k then 0\n    else if k = 1 ∨ k = n + 1 then 1\n    else (m * (((n + 1 : ℕ) : R) - (k : R)) + 1) * stepEulerT m n (k - 1)\n      + (m * ((k : R) - 1) + 1) * stepEulerT m n k\n\n-- Corollary (cor:sums): row sums S_n(m) = ∏_{j=0}^{n-2} (mj+2) (empty product 1 at n = 1),\n-- and for even n: R_{m,n}(-1) = 0 and odd-index sum = even-index sum = S_n(m)/2.\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℝ,\n    (∀ n : ℕ, 1 ≤ n →\n      ∑ k ∈ Finset.Icc 1 n, stepEulerT m n k\n        = ∏ j ∈ Finset.range (n - 1), (m * (j : ℝ) + 2)) ∧\n    (∀ n : ℕ, 1 ≤ n → Even n →\n      (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k * (-1 : ℝ) ^ (k - 1) = 0) ∧\n      (∑ k ∈ (Finset.Icc 1 n).filter (fun k => Odd k), stepEulerT m n k\n        = (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k) / 2) ∧\n      (∑ k ∈ (Finset.Icc 1 n).filter (fun k => Even k), stepEulerT m n k\n        = (∑ k ∈ Finset.Icc 1 n, stepEulerT m n k) / 2))\n",
+    "state": "preparing",
+    "target_digest": "2bc5c1616926f1dccf80798a7c2ab7954fff2b7bc5b79d35142965439a06e405"
+  },
+  "target_id": "proposition"
+}
