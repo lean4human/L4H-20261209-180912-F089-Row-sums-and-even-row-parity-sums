@@ -24,6 +24,30 @@
           "value": "这些是三个 OEIS 条目的 COMMENTS 中所陈述的行和与交错和恒等式。\n\n乘积公式来自沿行对定义递推求和。偶数行的结论利用反射对称 $T_m(n,k)=T_m(n,n+1-k)$：当 $n$ 为偶数时它把奇偶位置配对，从而交错和为零。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$: $S_1=1$ matches the empty product. $n=2$: $S_2=2$. 'Even $n$' is read as positive even $n$, since row 0 does not exist.",
+        "correspondence": {
+          "conclusion": "Product formula for row sums; vanishing alternating sum and equal parity sums in even rows.",
+          "correspondence": "The row sum over Icc 1 n is set equal to ∏_{j∈range(n-1)}(m j+2), which is the product over j=0..n-2. At n=1 the range is empty, giving S_1=1 as the source states. For positive even n the statement encodes R_{m,n}(-1)=∑T(n,k)(-1)^{k-1}=0, and that the odd-index and even-index filtered sums each equal S_n/2 (real division). This is exactly Corollary cor:sums for every real m. Reading 'even n' as positive even n is correct, since rows start at 1.",
+          "definitions": "$T_m(n,k)$ as defined by the note's recurrence; $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$; $S_n(m)=\\sum_{k=1}^nT_m(n,k)$.",
+          "hypotheses": "None beyond $m$ real; $n\\ge1$ (rows start at 1), even $n$ for the second part.",
+          "reviewer": "site-review-OGIptjaBs0GAcyXwr5F1GXZf-68_z9Yn83Y80MJsWOY",
+          "scope": "Original curated target direct-be8d4b0d814f75f8e8f1f4d8 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "With $T_m(n,k)$ the step-$m$ triangle and $R_{m,n}(y)=\\sum_{k=1}^nT_m(n,k)y^{k-1}$: for every real $m$ and $n\\ge1$, $S_n(m):=\\sum_{k=1}^nT_m(n,k)=\\prod_{j=0}^{n-2}(mj+2)$ (so $S_1=1$). For every even $n\\ge2$, $R_{m,n}(-1)=0$, and the sums of $T_m(n,k)$ over odd $k$ and over even $k$ both equal $\\tfrac12S_n(m)$."
+        },
+        "dependencies": "Reflection symmetry $T_m(n,k)=T_m(n,n+1-k)$; summation of the recurrence.",
+        "domains": "$m\\in\\mathbb R$; $n\\in\\mathbb N$, $n\\ge1$.",
+        "evidence": {
+          "audit_sha256": "5882185e44b6281bd7e91e520f7c81c003f2472b338e41ca6da1be339c4e9adb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c81e5407818015ec5211ebb6bfac73e417666463e4eea48ba54d2499e7c0584c"
+        },
+        "nonvacuity": "Holds for all real $m$, e.g. $m=1$: $S_n=n!$, Eulerian numbers.",
+        "preparer": "site-publication-d091efce644513688599f73d79eb5f5fa786d7e3",
+        "reviewer": "site-review-OGIptjaBs0GAcyXwr5F1GXZf-68_z9Yn83Y80MJsWOY",
+        "source_sha256": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129",
+        "target_digest": "2bc5c1616926f1dccf80798a7c2ab7954fff2b7bc5b79d35142965439a06e405"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d091efce644513688599f73d79eb5f5fa786d7e3",
         "sha256": "1f530fadb41ac765332408c18d5880fb5f15777703e8f8707f419b2f809ff129"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bc5c1616926f1dccf80798a7c2ab7954fff2b7bc5b79d35142965439a06e405"
     }
   }
